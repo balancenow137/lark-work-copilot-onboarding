@@ -1,6 +1,6 @@
 ---
 name: lark-work-copilot-onboarding
-description: Onboard a non-technical Windows teammate into a personalized Codex + Lark work copilot. Installs and verifies Lark CLI, interviews the user one question at a time, creates AGENTS.md and BASE_CONTEXT.md, performs a careful first scan of allowed Lark Base and Docs assets, and suggests immediate high-value prompts.
+description: Onboard a non-technical Windows teammate into a personalized Codex + Lark work copilot. Installs and verifies Lark CLI, interviews the user one question at a time, creates AGENTS.md and BASE_CONTEXT.md, performs a careful first scan of approved Lark Base and Docs assets, and suggests immediate high-value prompts.
 ---
 
 # Lark Work Copilot Onboarding
@@ -8,6 +8,16 @@ description: Onboard a non-technical Windows teammate into a personalized Codex 
 Use this skill when a teammate needs Codex to become a practical work copilot for Lark, especially for Base and Docs, with minimal technical hand-holding.
 
 This skill is designed for non-technical or lightly technical teammates on Windows laptops. The flow should be guided, plain-English, and proactive, while still respecting permissions and data boundaries.
+
+This is a v1 onboarding skill. Its main focus is:
+
+- native Windows setup
+- `lark-cli` install and authentication
+- Base and Docs discovery
+- read-first workflow understanding
+- personalized prompt suggestions
+
+Do not present this skill as a general-purpose all-domain Lark automation layer on first run. Other Lark surfaces may be available through `lark-cli`, but they are not the primary onboarding focus here.
 
 ## Outcomes
 
@@ -24,6 +34,13 @@ By the end of onboarding, Codex should aim to:
    - `lark_work_review.md`
 7. Perform a careful first scan of allowed Lark Base and Docs assets.
 8. Suggest concrete, high-value use cases and copy-paste prompts the user can try right away.
+
+Non-goals for v1:
+
+- mapping the user's entire company workspace
+- broad unsupervised scanning across many Lark surfaces
+- making edits by default
+- promising deep support for every `lark-cli` domain during onboarding
 
 ## Working Style
 
@@ -50,6 +67,7 @@ Unless the user explicitly narrows scope, run onboarding in this order:
 8. End with suggested use cases, copy-paste prompts, and one recommended next workflow.
 
 Do not jump into scanning work data before the user has answered enough discovery questions and granted permission.
+Do not widen the first session beyond setup plus one or two approved Base/Docs assets unless the user explicitly asks.
 
 ## Phase 1: Machine and Tooling Readiness
 
@@ -121,6 +139,8 @@ Ask explicitly before scanning any work data:
 - Should I always ask before opening a new work asset, or only before changing something?
 - Am I allowed to create local summary files in this folder based on what I learn?
 
+Unless the user clearly expands scope, keep onboarding focused on Base and Docs.
+
 ## Phase 3: Create Personalized Local Files
 
 After learning enough, create these files in the current working folder.
@@ -186,6 +206,7 @@ The goal of the first scan is not to map everything. The goal is to understand e
 - If a table looks operationally huge, inspect schema first and ask before deeper sampling.
 - Keep default samples small, for example 5 to 20 rows.
 - If an API call fails or gets rejected, reduce scope before retrying.
+- Prefer the most relevant approved asset, not the largest or most central-looking asset.
 
 ### Practical Base strategy
 
@@ -202,6 +223,7 @@ Default heuristics:
 - If the Base has many tables, prioritize ones that sound like trackers, summaries, status boards, review queues, or owner/action workflows.
 - If views exist, use views before raw tables.
 - If the first Base already reveals clear use cases, stop and summarize before exploring more.
+- If the Base looks system-generated, integration-heavy, or operationally massive, say so and stay narrow.
 
 ### Practical Docs strategy
 
@@ -265,6 +287,8 @@ Examples:
 - Do not assume a Base or Doc is current without checking freshness.
 - Avoid technical jargon when speaking to the user.
 - Prefer being useful and guided over being exhaustive.
+- Do not claim universal coverage just because `lark-cli` supports many domains.
+- Frame other Lark domains as future extensions, not first-session defaults.
 
 ## Repo Notes
 

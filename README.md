@@ -2,6 +2,15 @@
 
 A Codex skill for onboarding non-technical Windows teammates into a personalized work copilot that uses Codex with `lark-cli`, especially for Lark Base and Docs.
 
+This repo is intentionally scoped as a **v1 onboarding skill**. It is strongest at:
+
+- Windows-first Codex + `lark-cli` setup
+- Base and Docs workflow discovery
+- permission-aware, read-first onboarding
+- practical prompt suggestions for immediate use
+
+It does not try to fully onboard every `lark-cli` capability in one session.
+
 ## What It Does
 
 This skill helps Codex:
@@ -16,6 +25,24 @@ This skill helps Codex:
   - `lark_work_review.md`
 - perform a careful first scan of allowed Base and Docs assets
 - suggest immediate use cases and ready-to-try prompts
+
+## V1 Scope
+
+Primary scope:
+
+- `lark-cli` install, auth, and readiness verification
+- Lark Base
+- Lark Docs
+- first-session workflow discovery
+
+Out of primary scope for onboarding v1:
+
+- broad multi-domain Lark exploration
+- autonomous write actions
+- large-scale workspace mapping
+- deep operational automation across every supported Lark surface
+
+`lark-cli` supports many other domains such as Sheets, Calendar, Tasks, Mail, Wiki, Contact, Meetings, and more, but this onboarding skill intentionally starts narrower so it stays reliable and easy for non-technical teammates.
 
 ## Install
 
@@ -72,3 +99,4 @@ In the current working folder, Codex should create:
 - permission-aware
 - careful with large Base scans and API limits
 - optimized for practical work copiloting, not generic setup
+- intentionally narrow in first-session scope
