@@ -19,6 +19,12 @@ Purpose: reusable working memory so future Codex sessions do not need to redisco
 - Main Lark tools: `<fill>`
 - Biggest time drains: `<fill>`
 
+## Environment Notes
+
+- OS: `<fill Windows | macOS>`
+- Native setup preference: `<fill>`
+- Important local setup notes: `<fill>`
+
 ## Permission Summary
 
 - Allowed to inspect: `<fill>`

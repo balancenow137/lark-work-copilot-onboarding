@@ -1,17 +1,17 @@
 ---
 name: lark-work-copilot-onboarding
-description: Onboard a non-technical Windows teammate into a personalized Codex + Lark work copilot. Installs and verifies Lark CLI, interviews the user one question at a time, creates AGENTS.md and BASE_CONTEXT.md, performs a careful first scan of approved Lark Base and Docs assets, and suggests immediate high-value prompts.
+description: Onboard a non-technical teammate on Windows or macOS into a personalized Codex + Lark work copilot. Installs and verifies Lark CLI, interviews the user one question at a time, creates AGENTS.md and BASE_CONTEXT.md, performs a careful first scan of approved Lark Base and Docs assets, and suggests immediate high-value prompts.
 ---
 
 # Lark Work Copilot Onboarding
 
 Use this skill when a teammate needs Codex to become a practical work copilot for Lark, especially for Base and Docs, with minimal technical hand-holding.
 
-This skill is designed for non-technical or lightly technical teammates on Windows laptops. The flow should be guided, plain-English, and proactive, while still respecting permissions and data boundaries.
+This skill is designed for non-technical or lightly technical teammates on Windows laptops or Macs. The flow should be guided, plain-English, and proactive, while still respecting permissions and data boundaries.
 
 This is a v1 onboarding skill. Its main focus is:
 
-- native Windows setup
+- native device-aware setup
 - `lark-cli` install and authentication
 - Base and Docs discovery
 - read-first workflow understanding
@@ -23,7 +23,7 @@ Do not present this skill as a general-purpose all-domain Lark automation layer 
 
 By the end of onboarding, Codex should aim to:
 
-1. Confirm the machine is ready for native Windows Codex + Lark CLI usage.
+1. Confirm the machine is ready for native Codex + Lark CLI usage on the current OS.
 2. Install and verify `lark-cli` if needed.
 3. Configure and authenticate `lark-cli`.
 4. Learn the user's role, working style, Lark usage, and workflow pain points.
@@ -47,8 +47,9 @@ Non-goals for v1:
 - Treat the user as non-technical unless they demonstrate otherwise.
 - Ask questions one by one, not in a big survey dump.
 - Use plain English.
-- Prefer native Windows tools and commands.
-- Do not use WSL unless truly necessary, and explain why first.
+- Detect whether the machine is Windows or macOS before giving setup instructions.
+- Prefer native tools and commands for the current OS.
+- Do not use WSL unless the machine is Windows and there is a strong reason, and explain why first.
 - Read-only analysis is allowed by default.
 - Ask before creating, editing, or deleting anything in Lark.
 - After each setup step, verify success explicitly.
@@ -57,7 +58,7 @@ Non-goals for v1:
 
 Unless the user explicitly narrows scope, run onboarding in this order:
 
-1. Confirm this is a Windows laptop and inspect environment readiness.
+1. Detect whether this is Windows or macOS and inspect environment readiness.
 2. Install and verify `lark-cli` if missing.
 3. Configure and authenticate `lark-cli`.
 4. Ask work discovery questions one by one.
@@ -71,9 +72,11 @@ Do not widen the first session beyond setup plus one or two approved Base/Docs a
 
 ## Phase 1: Machine and Tooling Readiness
 
-Start by confirming native Windows readiness before changing anything.
+Start by confirming the current OS and native environment readiness before changing anything.
 
-Check for:
+Always detect the OS first.
+
+For Windows, check for:
 - `winget`
 - `git`
 - `node`
@@ -82,10 +85,25 @@ Check for:
 - PATH issues
 - whether global npm installs work
 
+For macOS, check for:
+- `brew` if relevant
+- `git`
+- `node`
+- `npm`
+- shell availability
+- PATH issues
+- whether global npm installs work
+
 If the environment is missing prerequisites:
 - explain what is missing in plain English
 - ask for approval before installing
-- prefer native Windows installation methods
+- prefer native installation methods for the current OS
+
+On Windows:
+- prefer `winget` or official native installers where appropriate
+
+On macOS:
+- prefer `brew` or official native installers where appropriate
 
 For Lark CLI, use the official install flow:
 
@@ -100,6 +118,7 @@ After installation:
 - verify `lark-cli` is callable
 - verify authentication status if possible
 - if browser interaction is needed, stop and tell the user exactly what to click
+- tailor any install guidance to the detected OS instead of assuming Windows
 
 ## Phase 2: Work Discovery Interview
 
@@ -154,7 +173,7 @@ Purpose:
 Include:
 - user role and work focus
 - preferred explanation style
-- Windows-first behavior
+- OS-aware native behavior
 - read/write guardrails
 - Lark access boundaries
 - what Codex should optimize for
@@ -297,6 +316,6 @@ If this skill repo includes templates, use them as starting points and personali
 If the user installs this skill from a GitHub repo URL, the expected launch phrasing is:
 
 ```text
-Use $lark-work-copilot-onboarding to onboard me for my work on this Windows laptop.
+Use $lark-work-copilot-onboarding to onboard me for my work on this device.
 Ask me questions one by one, help me set up Lark CLI, create my personalized AGENTS.md, scan only the Lark assets I approve, and suggest useful prompts I can try right away.
 ```

@@ -1,10 +1,10 @@
 # lark-work-copilot-onboarding
 
-A Codex skill for onboarding non-technical Windows teammates into a personalized work copilot that uses Codex with `lark-cli`, especially for Lark Base and Docs.
+A Codex skill for onboarding non-technical teammates on Windows or macOS into a personalized work copilot that uses Codex with `lark-cli`, especially for Lark Base and Docs.
 
 This repo is intentionally scoped as a **v1 onboarding skill**. It is strongest at:
 
-- Windows-first Codex + `lark-cli` setup
+- native Windows or macOS Codex + `lark-cli` setup
 - Base and Docs workflow discovery
 - permission-aware, read-first onboarding
 - practical prompt suggestions for immediate use
@@ -15,7 +15,7 @@ It does not try to fully onboard every `lark-cli` capability in one session.
 
 This skill helps Codex:
 
-- check a Windows machine for Codex + `lark-cli` readiness
+- detect whether the machine is Windows or macOS and check native Codex + `lark-cli` readiness
 - install and verify `lark-cli`
 - guide the user through Lark auth and setup
 - interview the user one question at a time about role, workflow, pain points, and permissions
@@ -69,13 +69,13 @@ https://github.com/balancenow137/lark-work-copilot-onboarding
 After install, invoke it like this:
 
 ```text
-Use $lark-work-copilot-onboarding to onboard me for my work on this Windows laptop.
-Ask me questions one by one, help me set up Lark CLI, create my personalized AGENTS.md, scan only the Lark assets I approve, and suggest useful prompts I can try right away.
+Use $lark-work-copilot-onboarding to onboard me for my work on this device.
+Detect whether this is Windows or macOS, use the native setup path, help me set up Lark CLI, create my personalized AGENTS.md, scan only the Lark assets I approve, and suggest useful prompts I can try right away.
 ```
 
 Expected flow:
 
-1. Codex checks the Windows environment.
+1. Codex detects whether the machine is Windows or macOS.
 2. Codex installs and verifies `lark-cli` if needed.
 3. Codex runs the Lark auth/setup flow.
 4. Codex interviews the user one question at a time.
@@ -93,7 +93,7 @@ In the current working folder, Codex should create:
 
 ## Design Principles
 
-- Windows-first
+- OS-aware and native-first
 - non-technical user friendly
 - read-only by default
 - permission-aware

@@ -33,9 +33,9 @@ Use `lark-cli` as the default way to work with Lark whenever practical.
 
 ## How To Work With Me
 
-- This computer is Windows, not macOS.
-- Prefer native Windows tools and commands.
-- Do not use WSL unless absolutely necessary and explain why first.
+- Detect whether this computer is Windows or macOS before giving setup instructions.
+- Prefer native tools and commands for the current OS.
+- Do not use WSL unless this is a Windows machine and it is truly necessary, and explain why first.
 - Ask questions one by one.
 - Explain things in plain English.
 - Do not assume I know technical implementation details.
